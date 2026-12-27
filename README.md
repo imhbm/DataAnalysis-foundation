@@ -1,8 +1,22 @@
 # Data Analysis with pandas, Matplotlib and Seaborn
 
-A hands-on Jupyter notebook that takes you from building your first DataFrame to exploring real datasets with charts.
+Hands-on Jupyter notebooks that take you from building your first DataFrame to exploring real datasets with charts.
 
-**Start here:** [PandaWithMatplotlibAndSeaborn.ipynb](PandaWithMatplotlibAndSeaborn.ipynb)
+## Notebooks
+
+| Order | Notebook | What it covers |
+| --- | --- | --- |
+| 1 | [PandaWithMatplotlibAndSeaborn.ipynb](notebook/PandaWithMatplotlibAndSeaborn.ipynb) | pandas basics, merging, grouping, EDA and core charts |
+| 2 | [understanding_Dataset.ipynb](notebook/understanding_Dataset.ipynb) | A practice analysis of India's 2011 census, district by district |
+
+## Repository layout
+
+```text
+.
+├── README.md
+├── data/        CSV datasets
+└── notebook/    Jupyter notebooks
+```
 
 ## What you will learn
 
@@ -42,7 +56,18 @@ A hands-on Jupyter notebook that takes you from building your first DataFrame to
 
 The notebook also has a visual guide to pie charts, box plots, heat maps, pair plots and area plots. These are shown as pictures for reference, without code.
 
+### 6. Analysing a real dataset (census notebook)
+
+- Explore district-level data with `head`, `info` and `describe`
+- Map states to regions and compare literacy rates between them
+- Find the most and least populated districts with `idxmax` and `idxmin`
+- Count districts per state and order the count plot by size
+- Reshape data with `melt` to compare SC and ST population percentages in a bar plot
+- Plot scatter plots and histograms of district population
+
 ## Datasets
+
+All files are in the [data/](data/) folder.
 
 | File | Contents | Used for |
 | --- | --- | --- |
@@ -51,6 +76,7 @@ The notebook also has a visual guide to pie charts, box plots, heat maps, pair p
 | `churn_data.csv` | Telecom-style customer contracts, charges and churn | Count and bar plots |
 | `GOOGL_prices.csv` | Daily GOOGL open, high, low and close prices (small sample) | Merging |
 | `GOOGL_volume.csv` | Daily GOOGL trading volume (small sample) | Merging |
+| `india_census_2011.csv` | District-level population, literacy, work, religion and household figures from the 2011 census | Census analysis |
 
 In `heart.csv`, `sex` is coded as `0` for female and `1` for male. The cholesterol column is spelled `cholestrol`, so use that spelling in your code.
 
@@ -64,7 +90,9 @@ You need Python 3 (the notebook was written with 3.11).
 
 ```bash
 pip install pandas numpy matplotlib seaborn jupyter
-jupyter notebook PandaWithMatplotlibAndSeaborn.ipynb
 ```
 
-Run Jupyter from this folder so that the notebook can find the CSV files.
+The notebooks load files with paths such as `data/heart.csv`, so they must run with the repository's top folder as the working directory.
+
+- **VS Code:** open this folder, set `"jupyter.notebookFileRoot": "${workspaceFolder}"` in your settings, then restart the kernel.
+- **Jupyter in the browser:** run `jupyter notebook` from this folder. The kernel starts inside `notebook/`, so add a cell at the top with `%cd ..` and run it once.
