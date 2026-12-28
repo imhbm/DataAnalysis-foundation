@@ -8,6 +8,7 @@ Hands-on Jupyter notebooks that take you from building your first DataFrame to e
 | --- | --- | --- |
 | 1 | [PandaWithMatplotlibAndSeaborn.ipynb](notebook/PandaWithMatplotlibAndSeaborn.ipynb) | pandas basics, merging, grouping, EDA and core charts |
 | 2 | [understanding_Dataset.ipynb](notebook/understanding_Dataset.ipynb) | A practice analysis of India's 2011 census, district by district |
+| 3 | [touristdata.ipynb](notebook/touristdata.ipynb) | Filtering and questioning a dataset of tourist spots in India |
 
 ## Repository layout
 
@@ -54,7 +55,7 @@ Hands-on Jupyter notebooks that take you from building your first DataFrame to e
 | Count plot | Number of customers per payment method |
 | Bar plot | Median monthly charges by payment method and billing type |
 
-The notebook also has a visual guide to pie charts, box plots, heat maps, pair plots and area plots. These are shown as pictures for reference, without code.
+The notebook also has a visual guide to pie charts, box plots, heat maps, pair plots and area plots. These are shown as pictures for reference, without code. The tourist spots notebook draws a heat map in code.
 
 ### 6. Analysing a real dataset (census notebook)
 
@@ -64,6 +65,17 @@ The notebook also has a visual guide to pie charts, box plots, heat maps, pair p
 - Count districts per state and order the count plot by size
 - Reshape data with `melt` to compare SC and ST population percentages in a bar plot
 - Plot scatter plots and histograms of district population
+
+### 7. Answering questions about data (tourist spots notebook)
+
+- Count and list unique values with `nunique` and `unique`
+- Filter rows on several conditions with `&`, and see why `and` or missing parentheses raise errors
+- Match text regardless of case with `str.lower` and `isin`
+- Calculate averages and totals, such as the entrance fee budget for a set of places
+- Compare median review counts by zone in a bar plot
+- Draw a correlation heat map of the numeric columns
+
+Two cells raise errors to show these mistakes, so run this notebook cell by cell: "Run All" stops at the first error.
 
 ## Datasets
 
@@ -77,6 +89,7 @@ All files are in the [data/](data/) folder.
 | `GOOGL_prices.csv` | Daily GOOGL open, high, low and close prices (small sample) | Merging |
 | `GOOGL_volume.csv` | Daily GOOGL trading volume (small sample) | Merging |
 | `india_census_2011.csv` | District-level population, literacy, work, religion and household figures from the 2011 census | Census analysis |
+| `tourist_spots.csv` | Tourist spots in India with zone, state, type, rating, entrance fee and visit time | Filtering and heat map |
 
 In `heart.csv`, `sex` is coded as `0` for female and `1` for male. The cholesterol column is spelled `cholestrol`, so use that spelling in your code.
 
@@ -93,6 +106,8 @@ pip install pandas numpy matplotlib seaborn jupyter
 ```
 
 The notebooks load files with paths such as `data/heart.csv`, so they must run with the repository's top folder as the working directory.
+
+`touristdata.ipynb` is the exception: it reads `tourist_spots.csv` without a folder name. Change that line to `pd.read_csv("data/tourist_spots.csv")` before running it.
 
 - **VS Code:** open this folder, set `"jupyter.notebookFileRoot": "${workspaceFolder}"` in your settings, then restart the kernel.
 - **Jupyter in the browser:** run `jupyter notebook` from this folder. The kernel starts inside `notebook/`, so add a cell at the top with `%cd ..` and run it once.
